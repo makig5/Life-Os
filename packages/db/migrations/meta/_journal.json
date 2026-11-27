@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795784183260,
+      "tag": "0000_steep_bulldozer",
+      "breakpoints": true
+    }
+  ]
+}

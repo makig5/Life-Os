@@ -1,0 +1,22 @@
+{
+  "name": "@life-os/google",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@life-os/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "googleapis": "^190.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}
