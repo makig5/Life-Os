@@ -175,7 +175,7 @@ The user guide for steps 2 and 3 is in `docs/exporting-contacts.md`.
 
 Each phase ends with a demo the user can try. Do not start the next phase before the user confirms the current one works.
 
-**Phase 0: Skeleton** (built 2026-11-27; runs on the user's PC since 2026-11-27: install, `.env`, login page checked; Google Cloud OAuth client not yet created)
+**Phase 0: Skeleton** (done 2026-11-27 on the user's PC: login works, Google connected, sees 35 calendars and 11 task lists. Google Cloud project `life-os-516013`, OAuth app in **Testing** mode with the user as test user, because publishing needs a public home page + privacy policy; so re-connect is needed about every 7 days. The client secret was once pasted in chat: rotate it.)
 - pnpm monorepo, Next.js app, Drizzle + SQLite, `pnpm dev`, a `.env.example`, and a README with setup steps for a non-developer.
 - Google OAuth sign-in for the user's account (local redirect `http://localhost:3000/api/google/callback`).
 
