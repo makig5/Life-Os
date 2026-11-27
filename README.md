@@ -6,6 +6,8 @@ These steps are for **Windows**. You only do steps 1–5 once.
 
 ## 1. Install the tools
 
+Skip this step if Node.js 22 and Git are already installed.
+
 1. Install **Node.js 22 LTS** from https://nodejs.org (choose "LTS", keep the default options).
 2. Install **Git** from https://git-scm.com/download/win (keep the default options).
 3. Open **PowerShell** (Start menu, type "PowerShell") and run:
@@ -18,18 +20,18 @@ If it says "access denied", close PowerShell, open it again with right-click > *
 
 ## 2. Download the code
 
-In PowerShell, go to the folder where you want the project (for example your Documents folder) and download it:
+In PowerShell, go to your Desktop and download the project there:
 
 ```bash
-cd $HOME\Documents
+cd ([Environment]::GetFolderPath("Desktop"))
 ```
 
 ```bash
-git clone https://github.com/makig5/life-os.git
+git clone https://github.com/makig5/Life-Os.git
 ```
 
 ```bash
-cd life-os
+cd Life-Os
 ```
 
 ```bash
@@ -92,7 +94,7 @@ To stop the app, click in the PowerShell window and press `Ctrl + C`.
 ## Every day after that
 
 ```bash
-cd $HOME\Documents\life-os
+cd ([Environment]::GetFolderPath("Desktop") + "\Life-Os")
 ```
 
 ```bash

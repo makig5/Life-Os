@@ -16,6 +16,25 @@ This file is the brief for every Claude session that works on this project. Read
   - Do not add frameworks, services or abstractions "for later".
 - **Language:** English only, in the UI and in WhatsApp replies.
 
+### Working rule: Claude does it, the user only does what Claude can't
+
+- **Claude does everything it can itself.** That covers running commands, installing packages, cloning and pulling, creating and editing files, filling in non-secret settings, starting the app, testing it in a browser, committing and pushing. Don't hand the user a command to run when Claude can run it.
+- **Ask the user only for what Claude cannot do**, for example:
+  - approving access (connecting their computer, GitHub, permission prompts)
+  - signing in to their own accounts and clicking consent screens (Google, GitHub)
+  - entering secrets (passwords, API keys, OAuth client secrets) when there is no secure way for Claude to set them
+  - things on their phone (scanning the WhatsApp QR code, installing the PWA)
+  - decisions that are theirs to make
+- When something is needed from the user, collect it in **one short numbered list** at the end of the message, with the exact click path or command. Then continue with everything that doesn't depend on it.
+- If a step is blocked (no access, a tool refused), say so plainly, do the rest, and list what the user must do to unblock it.
+
+### Where the work happens
+
+- The app runs on the **user's Windows PC**. Node.js and Git are already installed there (confirmed 2026-11-27).
+- The project folder on the PC is on the Desktop: `Desktop\Life-Os` (a clone of `makig5/Life-Os`).
+- **Preferred:** work directly on the PC, through a Claude Code session running there (Claude desktop app) or a cloud session connected to the PC through Remote Control. Then Claude runs the commands itself.
+- **Fallback:** when only a cloud session is available, build and test there, push to GitHub, and the PC gets the changes with `git pull`.
+
 ## 2. Product decisions (from the interview, 2026-11-27)
 
 | Topic | Decision |
@@ -156,7 +175,7 @@ The user guide for steps 2 and 3 is in `docs/exporting-contacts.md`.
 
 Each phase ends with a demo the user can try. Do not start the next phase before the user confirms the current one works.
 
-**Phase 0: Skeleton** (built 2026-11-27; waiting for the user to test Google sign-in on their PC)
+**Phase 0: Skeleton** (built and pushed to GitHub 2026-11-27; not yet run on the user's PC; Google Cloud OAuth client not yet created)
 - pnpm monorepo, Next.js app, Drizzle + SQLite, `pnpm dev`, a `.env.example`, and a README with setup steps for a non-developer.
 - Google OAuth sign-in for the user's account (local redirect `http://localhost:3000/api/google/callback`).
 
@@ -227,3 +246,6 @@ Each phase ends with a demo the user can try. Do not start the next phase before
 - The primary Google Calendar was read for 27 Nov–11 Dec 2026. The account has about 35 calendars, many of them imported RUG and TU Delft timetables (not yet read).
 - All 11 Google Tasks lists were read through tasks.google.com in a signed-in browser (there is no Google Tasks connector). Nothing was changed in Calendar or Tasks.
 - For the real import, use the Google Tasks API (`tasks.readonly` scope), not the browser.
+- Repository: https://github.com/makig5/Life-Os (private). The Claude GitHub App is installed on it, so cloud sessions can push.
+- A clickable mockup of every screen (web dashboard, phone app, WhatsApp chats) is at https://claude.ai/artifact/X75QKfqzwZF5CmYt2w758y. Use it as the visual reference for Phase 1 onward: sidebar navigation, a colour per project, timetable events drawn dashed and read-only, Inter for body text and Space Grotesk for headings.
+- In WhatsApp's "Message yourself" chat, the assistant's replies are sent from the user's own account, so they appear on the same side as the user's messages. Every assistant reply therefore starts with a clear marker ("Life OS:").
