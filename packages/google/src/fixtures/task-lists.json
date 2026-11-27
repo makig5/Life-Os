@@ -1,0 +1,20 @@
+[
+  {
+    "id": "list-thesis",
+    "title": "Thesis",
+    "items": [
+      { "id": "t1", "title": "Email supervisor the outline", "status": "needsAction", "due": "2026-12-05T00:00:00.000Z" },
+      { "id": "t2", "title": "Read 5 papers", "notes": "Start with the survey", "status": "needsAction" },
+      { "id": "t3", "title": "Pick a topic", "status": "completed", "completed": "2026-10-01T09:00:00.000Z" }
+    ]
+  },
+  {
+    "id": "list-personal",
+    "title": "My Tasks",
+    "items": [
+      { "id": "t4", "title": "Book dentist", "status": "needsAction" },
+      { "id": "t5", "title": "   ", "status": "needsAction" },
+      { "id": "t6", "title": "Old deleted task", "status": "needsAction", "deleted": true }
+    ]
+  }
+]

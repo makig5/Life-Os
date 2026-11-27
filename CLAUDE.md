@@ -179,7 +179,7 @@ Each phase ends with a demo the user can try. Do not start the next phase before
 - pnpm monorepo, Next.js app, Drizzle + SQLite, `pnpm dev`, a `.env.example`, and a README with setup steps for a non-developer.
 - Google OAuth sign-in for the user's account (local redirect `http://localhost:3000/api/google/callback`).
 
-**Phase 1: Dashboard + calendar (first milestone)**
+**Phase 1: Dashboard + calendar (first milestone)** (in progress 2026-11-27 on branch `phase1-wip`: core, importers, tests (22 pass), all screens and PWA files written; projects Thesis, Thesis prep, Crowd Computing created in the DB. **Open bug:** pages stopped revealing their streamed `<Suspense>` content in the browser (content arrives hidden, `$RC` swap never runs) right after adding the service worker / changing the sidebar fallback; Today worked before that. Check `public/sw.js` first. The import itself has not been run yet.)
 - Projects CRUD, with "Personal" seeded.
 - One-time import of the primary Google Calendar and all 11 Google Tasks lists. Show a preview (counts per list) and map each Tasks list to a project before importing. The import must be safe to run again (dedupe on `source_ref`).
 - Timetable overlay: list all calendars, let the user mark which ones are RUG/TUD timetables and link them to projects, toggle visibility, refresh every 6 hours.
@@ -237,8 +237,8 @@ Each phase ends with a demo the user can try. Do not start the next phase before
 
 ## 12. Open questions (ask the user when the relevant phase starts)
 
-- **Q1:** After the one-time calendar import, how should new invites people send to the Gmail address be handled? Options: keep reading the primary calendar read-only for new invites, or ignore Google Calendar fully.
-- **Q2:** Is study one project per university, or one per course?
+- ~~Q1~~ Answered 2026-11-27: **keep reading the primary calendar read-only.** After the import, the primary calendar is also a read-only overlay calendar; its refresh skips events already imported into the app, so only new invites show (dashed, not editable).
+- ~~Q2~~ Answered 2026-11-27: **one project per course.** The user has 3 courses left, all at TU Delft: *Thesis*, *Thesis prep* and *Crowd Computing*.
 - ~~Q3~~ Answered 2026-11-27: **Windows**. All user instructions use PowerShell. Auto-start later via Task Scheduler.
 - **Q4:** Which Drive folders may be indexed for document Q&A?
 - **Q5:** Default times for the evening and weekly reviews.

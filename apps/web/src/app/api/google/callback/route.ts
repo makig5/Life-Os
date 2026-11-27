@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const expected = jar.get("google_oauth_state")?.value;
   jar.delete("google_oauth_state");
   const params = request.nextUrl.searchParams;
-  const home = new URL("/", request.url);
+  const home = new URL("/connections", request.url);
 
   if (params.get("error")) {
     home.searchParams.set("google", "cancelled");

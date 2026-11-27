@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>Life OS: offline</title>
+<style>
+  body { margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center; background: #fafafa; color: #18181b; font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 22rem; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 10px; background: #4f46e5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 0; color: #52525b; }
+  button { min-height: 44px; border: 0; border-radius: 10px; background: #4f46e5; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">L</div>
+  <h1>Life OS can't be reached</h1>
+  <p>Life OS runs on your computer. Check that it's on, awake and running <code>pnpm dev</code>, and that you're on the same network.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+</body>
+</html>

@@ -8,6 +8,13 @@ export type DB = BetterSQLite3Database<typeof schema>;
 
 const globalForDb = globalThis as unknown as { __lifeOsDb?: DB };
 
+/** A fresh in-memory database (for tests). Run `migrateAndSeed` on it before use. */
+export function createMemoryDb(): DB {
+  const sqlite = new Database(":memory:");
+  sqlite.pragma("foreign_keys = ON");
+  return drizzle(sqlite, { schema });
+}
+
 /** One shared connection per process (survives Next.js hot reloads). */
 export function getDb(): DB {
   if (!globalForDb.__lifeOsDb) {
