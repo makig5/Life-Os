@@ -8,6 +8,7 @@
     "build": "pnpm --filter web build",
     "start": "pnpm --filter web start",
     "setup": "pnpm db:migrate",
+    "google:setup": "node scripts/set-google-client.mjs",
     "db:generate": "pnpm --filter @life-os/db generate",
     "db:migrate": "pnpm --filter @life-os/db migrate",
     "test": "pnpm -r --if-present test",

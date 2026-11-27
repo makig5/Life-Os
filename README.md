@@ -16,7 +16,11 @@ Skip this step if Node.js 22 and Git are already installed.
 corepack enable
 ```
 
-If it says "access denied", close PowerShell, open it again with right-click > **Run as administrator**, and run the command again.
+If it says "access denied" (EPERM), install pnpm for your user instead. This needs no administrator rights:
+
+```bash
+npm install -g pnpm@10.28.0
+```
 
 ## 2. Download the code
 
@@ -72,7 +76,13 @@ This lets the app read your calendars and tasks, and later your Drive. It is you
    - Under **Authorized redirect URIs**, click **Add URI** and paste exactly:
      `http://localhost:3000/api/google/callback`
    - Click **Create**.
-7. Copy the **Client ID** and **Client secret** into your `.env` file as `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Save.
+7. In the window that shows the new client, click **Download JSON** (it saves a `client_secret_….json` file to your Downloads folder). Then, in the project folder, run:
+
+```bash
+pnpm google:setup
+```
+
+It copies the Client ID and Client secret into `.env` without showing the secret. After that you can delete the downloaded JSON file.
 
 ## 5. Start the app
 

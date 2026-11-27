@@ -175,7 +175,7 @@ The user guide for steps 2 and 3 is in `docs/exporting-contacts.md`.
 
 Each phase ends with a demo the user can try. Do not start the next phase before the user confirms the current one works.
 
-**Phase 0: Skeleton** (built and pushed to GitHub 2026-11-27; not yet run on the user's PC; Google Cloud OAuth client not yet created)
+**Phase 0: Skeleton** (built 2026-11-27; runs on the user's PC since 2026-11-27: install, `.env`, login page checked; Google Cloud OAuth client not yet created)
 - pnpm monorepo, Next.js app, Drizzle + SQLite, `pnpm dev`, a `.env.example`, and a README with setup steps for a non-developer.
 - Google OAuth sign-in for the user's account (local redirect `http://localhost:3000/api/google/callback`).
 
@@ -209,6 +209,8 @@ Each phase ends with a demo the user can try. Do not start the next phase before
   - Auth runs in `src/proxy.ts` (the old `middleware.ts` is renamed to `proxy`).
   - Settings come from the single `.env` at the repo root (loaded in `next.config.ts`).
 - Database migrations run automatically when the web app starts (`src/instrumentation.ts`).
+- **Windows PC notes (2026-11-27):** Node is v24. pnpm is installed per user with `npm install -g pnpm@10.28.0` (`corepack enable` needs admin). `better-sqlite3` is pinned to 12.x through `overrides` in `pnpm-workspace.yaml`, because 13.x has no prebuilt Windows binaries and the PC's Visual Studio Build Tools lack a Windows SDK. Never write files with Windows PowerShell 5.1 `Set-Content -Encoding utf8`: it adds a BOM, which breaks `package.json` for the bundler.
+- Google client keys go into `.env` with `pnpm google:setup` (reads the downloaded `client_secret_*.json`), so the secret never has to be pasted anywhere.
 
 - TypeScript `strict`. No `any` without a comment explaining why.
 - Domain logic lives in `packages/core`. The web routes and the WhatsApp handler stay thin and call core services. That way WhatsApp and the dashboard always behave the same.
